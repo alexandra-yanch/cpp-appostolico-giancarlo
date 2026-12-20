@@ -10,7 +10,7 @@
 
 using namespace std;
 
-string toLowerCase(const string &str) { // приводим все к единому регистру
+string toLowerCase(const string &str) {
   string res = str;
   for (char &ch : res) {
     ch = static_cast<char>(tolower(static_cast<unsigned char>(ch)));
@@ -18,22 +18,22 @@ string toLowerCase(const string &str) { // приводим все к едино
   return res;
 }
 
-void buildLast(const vector<string> &pattern, // строим хеш таблицу последних вхождений
+void buildLast(const vector<string> &pattern,
                unordered_map<string, int> &last) {
   for (int i = 0; i < pattern.size(); i++) {
-    last[pattern[i]] = i; // если слова нет, оно записывается. если есть - обновляется.
+    last[pattern[i]] = i;
   }
-} // badshift = i - lastposition
+}
 
-void buildSuffixes(const vector<string> &pattern, vector<int> &suff) { // вычисляем массив суфф для каждого индекса i
+void buildSuffixes(const vector<string> &pattern, vector<int> &suff) {
   int m = static_cast<int>(pattern.size());
   suff[m - 1] = m;
   int f = 0;
   int g = m - 1;
   for (int i = m - 2; i >= 0; i--) {
     if (i > g && suff[i + m - 1 - f] < i - g) {
-      suff[i] = suff[i + m - 1 - f]; // если текущая позиция наход. внутри ранее исследов. участка, можно юзать уже вычисленное знач. суфф без повторного сравнения
-    } else { // если готовый резульат юзать нельзя, алгоритм сам проверяет совпадение суффиксов
+      suff[i] = suff[i + m - 1 - f];
+    } else {
       if (i < g) {
         g = i;
       }
@@ -44,15 +44,15 @@ void buildSuffixes(const vector<string> &pattern, vector<int> &suff) { // выч
       suff[i] = f - g;
     }
   }
-} // главная идея - заранее определить совпадающие окончания частей образца, чтобы потом заюзать эту инфу для расчета сдвигов
+}
 
-void buildGoodSuffix(const vector<string> &pattern, const vector<int> &suff, // строим таблицу хорошего суфф, которая определяет, наск. можно сдвинуть образец после несовпад.
+void buildGoodSuffix(const vector<string> &pattern, const vector<int> &suff,
                      vector<int> &goodSuffix) {
   int m = static_cast<int>(pattern.size());
   goodSuffix.assign(m, m);
   int j = 0;
   for (int i = m - 1; i >= 0; i--) {
-    if (suff[i] == i + 1) { // суфффикс подстроки от начала образца до i совпадает с суфф всего образца (найдено совпад. префикса образца с его суффиксом)
+    if (suff[i] == i + 1) {
       while (j < m - 1 - i) {
         if (goodSuffix[j] == m) {
           goodSuffix[j] = m - 1 - i;
@@ -66,7 +66,7 @@ void buildGoodSuffix(const vector<string> &pattern, const vector<int> &suff, // 
   }
 }
 
-vector<string> splitWords(const string &str) { // разделить строку на отдельные слова+привести каждое к ниж.регистру, потому что алгоритм работает с послед.слов а не символами
+vector<string> splitWords(const string &str) {
   vector<string> words;
   string word;
   stringstream ss(str);
@@ -139,7 +139,6 @@ void apostolicoGiancarlo(const vector<string> &pattern,
   }
 }
 
-// получает образец и текст, юзает таблицы предвар.обработки, сравнивает слова справа налево, запоминает иныу о совпадениях, вычисляет величину сдвига и выводит координаты
 
 int main() {
   string patternLine;
